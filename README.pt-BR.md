@@ -17,6 +17,17 @@ Registre o que assiste, mantenha a lista Para assistir e suas listas, dê notas 
 - 📱 **Android 5.0 em diante**, para celulares, tablets, dobráveis e telas na horizontal.
 - 🌓 Temas claro, escuro, do sistema e Material You, com preto absoluto (AMOLED) no Android 12+.
 
+## Capturas de tela
+
+<div align="center">
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/01-discover.png" alt="Descobrir"><br><sub>Descobrir</sub></td><td align="center" width="33%"><img src="docs/screenshots/02-library.png" alt="Biblioteca"><br><sub>Biblioteca</sub></td><td align="center" width="33%"><img src="docs/screenshots/03-movie.png" alt="Página do filme"><br><sub>Página do filme</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/04-where-to-watch.png" alt="Onde assistir e elenco"><br><sub>Onde assistir e elenco</sub></td><td align="center" width="33%"><img src="docs/screenshots/05-history.png" alt="Seu histórico e anotações"><br><sub>Seu histórico e anotações</sub></td><td align="center" width="33%"><img src="docs/screenshots/06-stats.png" alt="Visão geral das estatísticas"><br><sub>Visão geral das estatísticas</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/07-genres.png" alt="Gêneros"><br><sub>Gêneros</sub></td><td align="center" width="33%"><img src="docs/screenshots/08-ratings.png" alt="Notas e décadas de lançamento"><br><sub>Notas e décadas de lançamento</sub></td><td align="center" width="33%"><img src="docs/screenshots/09-people.png" alt="Atores, diretores, roteiristas e produtores"><br><sub>Atores, diretores, roteiristas e produtores</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/10-countries.png" alt="Países e idiomas"><br><sub>Países e idiomas</sub></td><td align="center" width="33%"><img src="docs/screenshots/11-franchises.png" alt="Franquias e coleções"><br><sub>Franquias e coleções</sub></td><td align="center" width="33%"><img src="docs/screenshots/12-fun-facts.png" alt="Recordes, curiosidades e watchlist"><br><sub>Recordes, curiosidades e watchlist</sub></td></tr>
+</table>
+</div>
+
 ## Recursos
 
 | Área | O que faz |

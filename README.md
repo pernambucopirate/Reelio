@@ -17,6 +17,17 @@ Log what you watch, keep a watchlist and lists, rate movies and see where your t
 - 📱 **Android 5.0 or newer**, phones, tablets, foldables and landscape screens.
 - 🌓 Light, dark, system and Material You themes, with pure black (AMOLED) support on Android 12+.
 
+## Screenshots
+
+<div align="center">
+<table>
+<tr><td align="center" width="33%"><img src="docs/screenshots/01-discover.png" alt="Discover"><br><sub>Discover</sub></td><td align="center" width="33%"><img src="docs/screenshots/02-library.png" alt="Library"><br><sub>Library</sub></td><td align="center" width="33%"><img src="docs/screenshots/03-movie.png" alt="Movie page"><br><sub>Movie page</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/04-where-to-watch.png" alt="Where to watch and cast"><br><sub>Where to watch and cast</sub></td><td align="center" width="33%"><img src="docs/screenshots/05-history.png" alt="Your history and notes"><br><sub>Your history and notes</sub></td><td align="center" width="33%"><img src="docs/screenshots/06-stats.png" alt="Statistics overview"><br><sub>Statistics overview</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/07-genres.png" alt="Genres"><br><sub>Genres</sub></td><td align="center" width="33%"><img src="docs/screenshots/08-ratings.png" alt="Ratings and release decades"><br><sub>Ratings and release decades</sub></td><td align="center" width="33%"><img src="docs/screenshots/09-people.png" alt="Actors, directors, writers and producers"><br><sub>Actors, directors, writers and producers</sub></td></tr>
+<tr><td align="center" width="33%"><img src="docs/screenshots/10-countries.png" alt="Countries and languages"><br><sub>Countries and languages</sub></td><td align="center" width="33%"><img src="docs/screenshots/11-franchises.png" alt="Franchises and collections"><br><sub>Franchises and collections</sub></td><td align="center" width="33%"><img src="docs/screenshots/12-fun-facts.png" alt="Records, fun facts and watchlist"><br><sub>Records, fun facts and watchlist</sub></td></tr>
+</table>
+</div>
+
 ## Features
 
 | Area | What it does |
