@@ -152,6 +152,7 @@
     <string name="first_period">Первый за период</string>
     <string name="fmt_compact_million">%1$s млн</string>
     <string name="fmt_compact_thousand">%1$s тыс.</string>
+    <string name="fmt_decade">%1$s-е</string>
     <string name="fmt_hours">%1$s ч</string>
     <string name="fmt_join2">%1$s и %2$s</string>
     <string name="fmt_join3">%1$s, %2$s и %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s ч</string>
     <string name="fmt_runtime_hm">%1$s ч %2$s мин</string>
     <string name="fmt_runtime_m">%1$s мин</string>
+    <string name="fmt_watch_ordinal">№%1$s</string>
     <string name="franchises_collections">Франшизы и коллекции</string>
     <string name="free_ads">Бесплатно / с рекламой</string>
     <string name="free_at_omdbapi_com_apikey">Бесплатно на omdbapi.com/apikey.aspx (план FREE, 1000 запросов в день; ключ приходит по e-mail, его нужно активировать по ссылке). С ним IMDb и Metacritic станут основными оценками. Оставьте пустым, чтобы отключить.</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">Не найдены: %1$s</string>
     <string name="rep_ratings_count">Оценки: %1$s</string>
     <string name="rep_ratings_downloaded">Оценки IMDb и Metacritic загружены: %1$s.</string>
+    <string name="rep_ratings_failed">Ошибки сети (попробуйте снова): %1$s.</string>
+    <string name="rep_ratings_not_found">Не найдены в OMDb: %1$s.</string>
     <string name="rep_ratings_stopped">Остановлено на %1$s из %2$s: %3$s. Продолжите завтра.</string>
     <string name="rep_showly_in_file">Просмотрено в файле Showly: %1$s</string>
     <string name="rep_watches_count">Просмотры: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">Самые короткие</string>
     <string name="show_watched">Показать просмотренные</string>
     <string name="showly_backup_has_no_movies">В копии Showly нет фильмов.</string>
+    <string name="similar_movies">Похожие</string>
     <string name="sort">Сортировка</string>
     <string name="sort_by">Сортировать по</string>
     <string name="sound">Звук</string>

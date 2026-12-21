@@ -83,6 +83,7 @@ import androidx.lifecycle.viewModelScope
 import io.github.pernambucopirate.reelio.data.LibraryMovie
 import io.github.pernambucopirate.reelio.data.LibraryRepository
 import io.github.pernambucopirate.reelio.data.ListSummary
+import io.github.pernambucopirate.reelio.data.MovieRepository
 import io.github.pernambucopirate.reelio.data.effectiveReleaseDate
 import io.github.pernambucopirate.reelio.data.local.MovieEntity
 import io.github.pernambucopirate.reelio.data.local.NamedRef
@@ -101,6 +102,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -145,6 +147,7 @@ data class LibraryUiState(
     val lists: List<ListSummary> = emptyList(),
     val moviesById: Map<Int, MovieEntity> = emptyMap(),
     val genres: List<NamedRef> = emptyList(),
+    val genreNames: Map<Int, String> = emptyMap(),
     val totalMinutes: Long = 0,
     val grid: Boolean = true,
     val loaded: Boolean = false,
@@ -153,6 +156,7 @@ data class LibraryUiState(
 class LibraryViewModel(
     private val library: LibraryRepository,
     private val settings: SettingsRepository,
+    private val movies: MovieRepository,
 ) : ViewModel() {
     private val controls = MutableStateFlow(LibraryControls())
     private val all: StateFlow<List<LibraryMovie>> =
@@ -163,9 +167,18 @@ class LibraryViewModel(
         library.lists,
         controls,
         settings.settings.map { it.libraryGrid },
-    ) { lib, lists, c, grid -> build(lib, lists, c, grid) }
+        movies.genreNames,
+    ) { lib, lists, c, grid, genreNames -> build(lib, lists, c, grid, genreNames) }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryUiState())
+
+    init {
+        viewModelScope.launch {
+            settings.settings.map { it.language }.distinctUntilChanged().collect {
+                movies.ensureGenresLoaded()
+            }
+        }
+    }
 
     fun setTab(tab: LibraryTab) = controls.update { it.copy(tab = tab, genre = null, sort = LibrarySort.RECENT) }
     fun setSort(sort: LibrarySort) = controls.update { it.copy(sort = sort) }
@@ -203,13 +216,22 @@ class LibraryViewModel(
         LibraryTab.LISTS -> false
     }
 
-    private fun build(all: List<LibraryMovie>, lists: List<ListSummary>, c: LibraryControls, grid: Boolean): LibraryUiState {
+    private fun build(
+        all: List<LibraryMovie>,
+        lists: List<ListSummary>,
+        c: LibraryControls,
+        grid: Boolean,
+        genreNames: Map<Int, String>,
+    ): LibraryUiState {
         val today = LocalDate.now()
         val counts = LibraryTab.entries.associateWith { t ->
             if (t == LibraryTab.LISTS) lists.size else all.count { inTab(it, t, today) }
         }
         val tabItems = all.filter { inTab(it, c.tab, today) }
-        val genres = tabItems.flatMap { it.movie.genres }.distinctBy { it.id }.sortedBy { it.name }
+        val genres = tabItems.flatMap { it.movie.genres }
+            .distinctBy { it.id }
+            .map { g -> genreNames[g.id]?.let { g.copy(name = it) } ?: g }
+            .sortedBy { it.name }
         var items = tabItems
         if (c.genre != null) items = items.filter { m -> m.movie.genres.any { it.id == c.genre } }
         if (c.query.isNotBlank()) {
@@ -228,6 +250,7 @@ class LibraryViewModel(
             lists = lists,
             moviesById = all.associate { it.movie.id to it.movie },
             genres = genres,
+            genreNames = genreNames,
             totalMinutes = items.sumOf { it.movie.runtime.toLong() },
             grid = grid,
             loaded = true,
@@ -257,7 +280,7 @@ class LibraryViewModel(
 
 @Composable
 fun LibraryScreen() {
-    val vm = appViewModel { LibraryViewModel(it.library, it.settings) }
+    val vm = appViewModel { LibraryViewModel(it.library, it.settings, it.movies) }
     val state by vm.state.collectAsStateWithLifecycle()
     val nav = LocalNavigator.current
     var showSearch by rememberSaveable { mutableStateOf(false) }
@@ -356,13 +379,13 @@ fun LibraryScreen() {
             !state.loaded -> LoadingBox(modifier)
             c.tab == LibraryTab.LISTS -> ListsTab(state, modifier, onOpen = { nav.list(it) })
             state.items.isEmpty() -> EmptyState(c, modifier)
-            c.tab == LibraryTab.UPCOMING -> UpcomingList(state.items, modifier) { nav.movie(it) }
+            c.tab == LibraryTab.UPCOMING -> UpcomingList(state.items, state.genreNames, modifier) { nav.movie(it) }
             state.grid -> LibraryGrid(state, modifier) { nav.movie(it) }
             else -> LibraryList(state, modifier) { nav.movie(it) }
         }
     }
 
-    if (showRandom) RandomPickDialog(vm, onDismiss = { showRandom = false }, onOpen = { nav.movie(it) })
+    if (showRandom) RandomPickDialog(vm, state.genreNames, onDismiss = { showRandom = false }, onOpen = { nav.movie(it) })
     if (showNewList) {
         NewListDialog(
             onDismiss = { showNewList = false },
@@ -439,7 +462,7 @@ private fun LibraryList(state: LibraryUiState, modifier: Modifier, onOpen: (Int)
                 status = m.status(),
                 onClick = { onOpen(m.movie.id) },
                 subtitle = subtitleFor(m, tab),
-                supporting = m.movie.genres.take(3).joinToString { it.name },
+                supporting = m.movie.genres.take(3).joinToString { state.genreNames[it.id] ?: it.name },
             )
         }
     }
@@ -457,7 +480,7 @@ private fun SummaryLine(state: LibraryUiState) {
 }
 
 @Composable
-private fun UpcomingList(items: List<LibraryMovie>, modifier: Modifier, onOpen: (Int) -> Unit) {
+private fun UpcomingList(items: List<LibraryMovie>, genreNames: Map<Int, String>, modifier: Modifier, onOpen: (Int) -> Unit) {
     val today = LocalDate.now()
     LazyColumn(modifier, contentPadding = PaddingValues(bottom = 96.dp)) {
         items(items, key = { it.movie.id }) { m ->
@@ -468,7 +491,7 @@ private fun UpcomingList(items: List<LibraryMovie>, modifier: Modifier, onOpen: 
                 status = m.status(),
                 onClick = { onOpen(m.movie.id) },
                 subtitle = subtitle,
-                supporting = m.movie.genres.take(3).joinToString { it.name },
+                supporting = m.movie.genres.take(3).joinToString { genreNames[it.id] ?: it.name },
             )
         }
     }
@@ -520,7 +543,7 @@ private fun StackedPosters(movies: List<MovieEntity>) {
 }
 
 @Composable
-private fun RandomPickDialog(vm: LibraryViewModel, onDismiss: () -> Unit, onOpen: (Int) -> Unit) {
+private fun RandomPickDialog(vm: LibraryViewModel, genreNames: Map<Int, String>, onDismiss: () -> Unit, onOpen: (Int) -> Unit) {
     var maxRuntime by remember { mutableStateOf<Int?>(null) }
     var pick by remember { mutableStateOf(vm.randomPick(null)) }
     AlertDialog(
@@ -561,7 +584,7 @@ private fun RandomPickDialog(vm: LibraryViewModel, onDismiss: () -> Unit, onOpen
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                p.movie.genres.take(3).joinToString { it.name },
+                                p.movie.genres.take(3).joinToString { genreNames[it.id] ?: it.name },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

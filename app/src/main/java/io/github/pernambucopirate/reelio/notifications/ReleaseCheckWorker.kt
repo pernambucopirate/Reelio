@@ -11,6 +11,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import io.github.pernambucopirate.reelio.ReelioApp
+import io.github.pernambucopirate.reelio.data.RatingSyncStatus
 import io.github.pernambucopirate.reelio.data.effectiveReleaseDate
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
@@ -49,7 +50,7 @@ class ReleaseCheckWorker(context: Context, params: WorkerParameters) : Coroutine
                 .filter { !it.imdbId.isNullOrBlank() && it.id !in known && (it.id in watchedIds || it.inWatchlist || it.favorite) }
                 .take(60)
             for (m in missing) {
-                if (container.ratings.refreshIfNeeded(m.id, m.imdbId) != null) break
+                if (container.ratings.refreshIfNeeded(m.id, m.imdbId) is RatingSyncStatus.Blocked) break
             }
         }
 

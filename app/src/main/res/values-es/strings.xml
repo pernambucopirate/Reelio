@@ -152,6 +152,7 @@
     <string name="first_period">Primera del periodo</string>
     <string name="fmt_compact_million">%1$s M</string>
     <string name="fmt_compact_thousand">%1$s mil</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s h</string>
     <string name="fmt_join2">%1$s y %2$s</string>
     <string name="fmt_join3">%1$s, %2$s y %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s h</string>
     <string name="fmt_runtime_hm">%1$s h %2$s min</string>
     <string name="fmt_runtime_m">%1$s min</string>
+    <string name="fmt_watch_ordinal">%1$s.ª</string>
     <string name="franchises_collections">Franquicias y colecciones</string>
     <string name="free_ads">Gratis / con anuncios</string>
     <string name="free_at_omdbapi_com_apikey">Gratis en omdbapi.com/apikey.aspx (plan FREE, 1.000 consultas al día; la clave llega por correo y hay que activarla en el enlace). Con ella, IMDb y Metacritic pasan a ser las notas principales. Déjalo vacío para desactivar.</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">No encontradas: %1$s</string>
     <string name="rep_ratings_count">Notas: %1$s</string>
     <string name="rep_ratings_downloaded">Notas de IMDb y Metacritic descargadas: %1$s.</string>
+    <string name="rep_ratings_failed">Fallos de conexión (inténtalo de nuevo): %1$s.</string>
+    <string name="rep_ratings_not_found">No encontradas en OMDb: %1$s.</string>
     <string name="rep_ratings_stopped">Se detuvo en %1$s de %2$s: %3$s. Inténtalo mañana para continuar.</string>
     <string name="rep_showly_in_file">Vistas en el archivo de Showly: %1$s</string>
     <string name="rep_watches_count">Visionados: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">Más cortas</string>
     <string name="show_watched">Mostrar vistas</string>
     <string name="showly_backup_has_no_movies">La copia de Showly no tiene películas.</string>
+    <string name="similar_movies">Similares</string>
     <string name="sort">Ordenar</string>
     <string name="sort_by">Ordenar por</string>
     <string name="sound">Sonido</string>

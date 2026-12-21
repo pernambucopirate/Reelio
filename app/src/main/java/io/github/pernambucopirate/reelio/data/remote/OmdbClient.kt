@@ -6,6 +6,7 @@ import io.github.pernambucopirate.reelio.R
 import io.github.pernambucopirate.reelio.i18n.str
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -58,33 +59,67 @@ class OmdbClient(private val client: OkHttpClient, private val json: Json) {
             .addQueryParameter("i", imdbId)
             .addQueryParameter("apikey", apiKey.trim())
             .build()
-        try {
-            client.newCall(Request.Builder().url(url).build()).execute().use { resp ->
-                val body = resp.body?.string().orEmpty()
-                val parsed = runCatching { json.decodeFromString(OmdbResponse.serializer(), body) }.getOrNull()
-                when {
-                    resp.code == 401 -> OmdbResult.Blocked(parsed?.error?.ifBlank { null } ?: str(R.string.invalid_omdb_key))
-                    parsed == null -> OmdbResult.NetworkError
-                    parsed.response != "True" && parsed.error.contains("limit", ignoreCase = true) ->
-                        OmdbResult.Blocked(str(R.string.omdb_daily_limit_reached))
-                    parsed.response != "True" && parsed.error.contains("key", ignoreCase = true) ->
-                        OmdbResult.Blocked(str(R.string.invalid_omdb_key))
-                    parsed.response != "True" -> OmdbResult.NotFound
-                    else -> OmdbResult.Found(
-                        ExternalRatings(
-                            imdb = parsed.imdbRating.na()?.replace(',', '.')?.toDoubleOrNull(),
-                            imdbVotes = parsed.imdbVotes.na()?.filter { it.isDigit() }?.toIntOrNull(),
-                            metascore = parsed.metascore.na()?.toIntOrNull(),
-                            rottenTomatoes = parsed.ratings.firstOrNull { it.source == "Rotten Tomatoes" }
-                                ?.value?.filter { it.isDigit() }?.toIntOrNull(),
-                            awards = parsed.awards.na(),
-                        ),
-                    )
+        val request = Request.Builder().url(url).build()
+        val maxRetries = 2
+        for (attempt in 0..maxRetries) {
+            var retryWaitMs: Long? = null
+            try {
+                client.newCall(request).execute().use { resp ->
+                    val body = resp.body?.string().orEmpty()
+                    val parsed = runCatching { json.decodeFromString(OmdbResponse.serializer(), body) }.getOrNull()
+                    when {
+                        resp.code == 401 -> {
+                            val err = parsed?.error.orEmpty()
+                            val msg = when {
+                                err.contains("limit", ignoreCase = true) -> str(R.string.omdb_daily_limit_reached)
+                                err.isNotBlank() -> err
+                                else -> str(R.string.invalid_omdb_key)
+                            }
+                            return@withContext OmdbResult.Blocked(msg)
+                        }
+                        resp.code == 429 || resp.code in 500..599 -> {
+                            if (attempt < maxRetries) {
+                                retryWaitMs = resp.header("Retry-After")?.toLongOrNull()?.times(1000L)
+                                    ?.coerceIn(500L, 5_000L) ?: (800L * (attempt + 1))
+                            } else {
+                                return@withContext OmdbResult.NetworkError
+                            }
+                        }
+                        !resp.isSuccessful -> return@withContext OmdbResult.NetworkError
+                        parsed == null -> {
+                            if (attempt < maxRetries) {
+                                retryWaitMs = 800L * (attempt + 1)
+                            } else {
+                                return@withContext OmdbResult.NetworkError
+                            }
+                        }
+                        parsed.response != "True" && parsed.error.contains("limit", ignoreCase = true) ->
+                            return@withContext OmdbResult.Blocked(str(R.string.omdb_daily_limit_reached))
+                        parsed.response != "True" && parsed.error.contains("key", ignoreCase = true) ->
+                            return@withContext OmdbResult.Blocked(str(R.string.invalid_omdb_key))
+                        parsed.response != "True" -> return@withContext OmdbResult.NotFound
+                        else -> return@withContext OmdbResult.Found(
+                            ExternalRatings(
+                                imdb = parsed.imdbRating.na()?.replace(',', '.')?.toDoubleOrNull(),
+                                imdbVotes = parsed.imdbVotes.na()?.filter { it.isDigit() }?.toIntOrNull(),
+                                metascore = parsed.metascore.na()?.toIntOrNull(),
+                                rottenTomatoes = parsed.ratings.firstOrNull { it.source == "Rotten Tomatoes" }
+                                    ?.value?.filter { it.isDigit() }?.toIntOrNull(),
+                                awards = parsed.awards.na(),
+                            ),
+                        )
+                    }
+                }
+            } catch (_: java.io.IOException) {
+                if (attempt < maxRetries) {
+                    retryWaitMs = 800L * (attempt + 1)
+                } else {
+                    return@withContext OmdbResult.NetworkError
                 }
             }
-        } catch (e: java.io.IOException) {
-            OmdbResult.NetworkError
+            retryWaitMs?.let { delay(it) }
         }
+        OmdbResult.NetworkError
     }
 
     private fun String.na(): String? = takeIf { it.isNotBlank() && it != "N/A" }

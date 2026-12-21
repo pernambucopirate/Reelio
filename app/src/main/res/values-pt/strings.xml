@@ -152,6 +152,7 @@
     <string name="first_period">Primeiro do período</string>
     <string name="fmt_compact_million">%1$s mi</string>
     <string name="fmt_compact_thousand">%1$s mil</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s h</string>
     <string name="fmt_join2">%1$s e %2$s</string>
     <string name="fmt_join3">%1$s, %2$s e %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$sh</string>
     <string name="fmt_runtime_hm">%1$sh %2$smin</string>
     <string name="fmt_runtime_m">%1$smin</string>
+    <string name="fmt_watch_ordinal">%1$sª</string>
     <string name="franchises_collections">Franquias e coleções</string>
     <string name="free_ads">Grátis / com anúncios</string>
     <string name="free_at_omdbapi_com_apikey">Gratuita em omdbapi.com/apikey.aspx (plano FREE, 1.000 consultas por dia; a chave chega por e-mail e precisa ser ativada no link). Com ela, IMDb e Metacritic viram as notas principais. Deixe vazio para desativar.</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">Não encontrados: %1$s</string>
     <string name="rep_ratings_count">Notas: %1$s</string>
     <string name="rep_ratings_downloaded">Notas do IMDb e Metacritic baixadas: %1$s.</string>
+    <string name="rep_ratings_failed">Falhas de conexão (tente novamente): %1$s.</string>
+    <string name="rep_ratings_not_found">Não encontrados no OMDb: %1$s.</string>
     <string name="rep_ratings_stopped">Parou em %1$s de %2$s: %3$s. Tente amanhã para continuar.</string>
     <string name="rep_showly_in_file">Assistidos no arquivo do Showly: %1$s</string>
     <string name="rep_watches_count">Exibições: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">Mais curtos</string>
     <string name="show_watched">Mostrar assistidos</string>
     <string name="showly_backup_has_no_movies">O backup do Showly não tem filmes.</string>
+    <string name="similar_movies">Semelhantes</string>
     <string name="sort">Ordenar</string>
     <string name="sort_by">Ordenar por</string>
     <string name="sound">Som</string>

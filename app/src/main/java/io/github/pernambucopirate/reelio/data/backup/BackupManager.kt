@@ -16,6 +16,7 @@ import android.provider.OpenableColumns
 import androidx.room.withTransaction
 import io.github.pernambucopirate.reelio.data.LibraryRepository
 import io.github.pernambucopirate.reelio.data.MovieRepository
+import io.github.pernambucopirate.reelio.data.RatingSyncStatus
 import io.github.pernambucopirate.reelio.data.RatingsRepository
 import io.github.pernambucopirate.reelio.data.local.AppDatabase
 import io.github.pernambucopirate.reelio.data.local.ExternalRatingEntity
@@ -396,17 +397,35 @@ class BackupManager(
             .sortedByDescending { (if (it.id in watchedIds) 2 else 0) + (if (it.inWatchlist) 1 else 0) }
             .take(limit)
         if (todo.isEmpty()) return@runOperation str(R.string.all_ratings_are_already_up)
-        var done = 0
+        var processed = 0
+        var saved = 0
+        var notFound = 0
+        var failed = 0
         var blocked: String? = null
         _progress.value = OperationProgress(str(R.string.downloading_imdb_metacritic_ratings), 0, todo.size)
         for (m in todo) {
-            blocked = ratings.refreshIfNeeded(m.id, m.imdbId)
-            if (blocked != null) break
-            done++
-            _progress.value = OperationProgress(str(R.string.downloading_imdb_metacritic_ratings), done, todo.size)
+            when (val status = ratings.refreshIfNeeded(m.id, m.imdbId)) {
+                RatingSyncStatus.Saved -> saved++
+                RatingSyncStatus.NotFound -> notFound++
+                RatingSyncStatus.NetworkError -> failed++
+                is RatingSyncStatus.Blocked -> {
+                    blocked = status.reason
+                    break
+                }
+                RatingSyncStatus.Cached, RatingSyncStatus.Skipped -> Unit
+            }
+            processed++
+            _progress.value = OperationProgress(str(R.string.downloading_imdb_metacritic_ratings), processed, todo.size)
         }
-        if (blocked != null) str(R.string.rep_ratings_stopped, Fmt.number(done), Fmt.number(todo.size), blocked)
-        else str(R.string.rep_ratings_downloaded, pl(R.plurals.movies, done))
+        buildList {
+            if (blocked != null) {
+                add(str(R.string.rep_ratings_stopped, Fmt.number(saved), Fmt.number(todo.size), blocked))
+            } else {
+                add(str(R.string.rep_ratings_downloaded, pl(R.plurals.movies, saved)))
+            }
+            if (notFound > 0) add(str(R.string.rep_ratings_not_found, Fmt.number(notFound)))
+            if (failed > 0) add(str(R.string.rep_ratings_failed, Fmt.number(failed)))
+        }.joinToString("\n")
     }
 
     // ---------- Letterboxd ----------

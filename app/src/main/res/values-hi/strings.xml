@@ -152,6 +152,7 @@
     <string name="first_period">इस अवधि की पहली</string>
     <string name="fmt_compact_million">%1$s मिलियन</string>
     <string name="fmt_compact_thousand">%1$s हज़ार</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s घं॰</string>
     <string name="fmt_join2">%1$s और %2$s</string>
     <string name="fmt_join3">%1$s, %2$s और %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s घं॰</string>
     <string name="fmt_runtime_hm">%1$s घं॰ %2$s मि॰</string>
     <string name="fmt_runtime_m">%1$s मि॰</string>
+    <string name="fmt_watch_ordinal">#%1$s</string>
     <string name="franchises_collections">फ़्रैंचाइज़ और संग्रह</string>
     <string name="free_ads">मुफ़्त / विज्ञापन के साथ</string>
     <string name="free_at_omdbapi_com_apikey">omdbapi.com/apikey.aspx पर मुफ़्त (FREE प्लान, रोज़ 1,000 अनुरोध; कुंजी ईमेल से आती है और लिंक से सक्रिय करनी होती है)। इससे IMDb और Metacritic मुख्य रेटिंग बन जाती हैं। बंद करने के लिए खाली छोड़ें।</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">नहीं मिलीं: %1$s</string>
     <string name="rep_ratings_count">रेटिंग: %1$s</string>
     <string name="rep_ratings_downloaded">IMDb और Metacritic रेटिंग डाउनलोड हुईं: %1$s।</string>
+    <string name="rep_ratings_failed">कनेक्शन विफल (फिर से कोशिश करें): %1$s।</string>
+    <string name="rep_ratings_not_found">OMDb पर नहीं मिलीं: %1$s।</string>
     <string name="rep_ratings_stopped">%2$s में से %1$s पर रुका: %3$s। जारी रखने के लिए कल फिर कोशिश करें।</string>
     <string name="rep_showly_in_file">Showly फ़ाइल में देखी हुई: %1$s</string>
     <string name="rep_watches_count">बार देखी: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">सबसे छोटी</string>
     <string name="show_watched">देखी हुई दिखाएँ</string>
     <string name="showly_backup_has_no_movies">Showly बैकअप में कोई फ़िल्म नहीं है।</string>
+    <string name="similar_movies">मिलती-जुलती</string>
     <string name="sort">क्रम</string>
     <string name="sort_by">क्रम से लगाएँ</string>
     <string name="sound">ध्वनि</string>

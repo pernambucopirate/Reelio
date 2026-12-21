@@ -112,7 +112,7 @@ class AppContainer(val context: Context) {
     }
 
     suspend fun saveLanguage(language: String) {
-        config.language = language
+        config.language = language.ifBlank { LocaleHelper.tmdbLanguage(L.locale) }
         movies.clearCaches()
         settings.setLanguage(language)
     }

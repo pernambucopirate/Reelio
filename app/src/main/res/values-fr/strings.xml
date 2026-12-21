@@ -152,6 +152,7 @@
     <string name="first_period">Premier de la période</string>
     <string name="fmt_compact_million">%1$s M</string>
     <string name="fmt_compact_thousand">%1$s k</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s h</string>
     <string name="fmt_join2">%1$s et %2$s</string>
     <string name="fmt_join3">%1$s, %2$s et %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s h</string>
     <string name="fmt_runtime_hm">%1$s h %2$s</string>
     <string name="fmt_runtime_m">%1$s min</string>
+    <string name="fmt_watch_ordinal">n° %1$s</string>
     <string name="franchises_collections">Franchises et collections</string>
     <string name="free_ads">Gratuit / avec pub</string>
     <string name="free_at_omdbapi_com_apikey">Gratuite sur omdbapi.com/apikey.aspx (formule FREE, 1 000 requêtes par jour ; la clé arrive par e-mail et doit être activée via le lien). Avec elle, IMDb et Metacritic deviennent les notes principales. Laissez vide pour désactiver.</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">Introuvables : %1$s</string>
     <string name="rep_ratings_count">Notes : %1$s</string>
     <string name="rep_ratings_downloaded">Notes IMDb et Metacritic téléchargées : %1$s.</string>
+    <string name="rep_ratings_failed">Échecs de connexion (réessayez) : %1$s.</string>
+    <string name="rep_ratings_not_found">Introuvables sur OMDb : %1$s.</string>
     <string name="rep_ratings_stopped">Arrêté à %1$s sur %2$s : %3$s. Réessayez demain pour continuer.</string>
     <string name="rep_showly_in_file">Vus dans le fichier Showly : %1$s</string>
     <string name="rep_watches_count">Visionnages : %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">Les plus courts</string>
     <string name="show_watched">Afficher les vus</string>
     <string name="showly_backup_has_no_movies">La sauvegarde Showly ne contient aucun film.</string>
+    <string name="similar_movies">Similaires</string>
     <string name="sort">Trier</string>
     <string name="sort_by">Trier par</string>
     <string name="sound">Son</string>

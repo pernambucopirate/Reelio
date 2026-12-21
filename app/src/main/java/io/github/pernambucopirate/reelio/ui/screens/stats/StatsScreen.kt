@@ -13,10 +13,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,6 +65,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.pernambucopirate.reelio.data.LibraryRepository
+import io.github.pernambucopirate.reelio.data.MovieRepository
+import io.github.pernambucopirate.reelio.data.settings.SettingsRepository
 import io.github.pernambucopirate.reelio.domain.CountEntry
 import io.github.pernambucopirate.reelio.domain.Divergence
 import io.github.pernambucopirate.reelio.domain.RecordEntry
@@ -87,8 +91,11 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 data class StatsUiState(
     val period: StatsPeriod,
@@ -96,13 +103,41 @@ data class StatsUiState(
     val result: StatsResult,
 )
 
-class StatsViewModel(library: LibraryRepository) : ViewModel() {
+class StatsViewModel(
+    library: LibraryRepository,
+    private val movies: MovieRepository,
+    settings: SettingsRepository,
+) : ViewModel() {
     private val period = MutableStateFlow<StatsPeriod>(StatsPeriod.All)
 
-    val state: StateFlow<StatsUiState?> = combine(library.movies, library.watches, period, library.externalRatings) { movies, watches, p, ext ->
+    private val localizedNames = combine(movies.genreNames, movies.collectionNames, ::Pair)
+
+    val state: StateFlow<StatsUiState?> = combine(
+        library.movies,
+        library.watches,
+        period,
+        library.externalRatings,
+        localizedNames,
+    ) { movies, watches, p, ext, (genreNames, collectionNames) ->
         val years = watches.map { Fmt.toLocalDate(it.watchedAt).year }.distinct().sortedDescending()
-        StatsUiState(p, years, StatsCalculator.compute(movies, watches, p, ext))
+        StatsUiState(p, years, StatsCalculator.compute(movies, watches, p, ext, genreNames, collectionNames))
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    init {
+        val langFlow = settings.settings.map { it.language }.distinctUntilChanged()
+        viewModelScope.launch {
+            langFlow.collect { movies.ensureGenresLoaded() }
+        }
+        viewModelScope.launch {
+            combine(
+                langFlow,
+                state.map { s -> s?.result?.collections?.mapNotNull { it.id }.orEmpty() }.distinctUntilChanged(),
+                ::Pair,
+            ).collect { (_, ids) ->
+                if (ids.isNotEmpty()) movies.ensureCollectionNames(ids)
+            }
+        }
+    }
 
     fun setPeriod(p: StatsPeriod) {
         period.value = p
@@ -111,7 +146,7 @@ class StatsViewModel(library: LibraryRepository) : ViewModel() {
 
 @Composable
 fun StatsScreen() {
-    val vm = appViewModel { StatsViewModel(it.library) }
+    val vm = appViewModel { StatsViewModel(it.library, it.movies, it.settings) }
     val state by vm.state.collectAsStateWithLifecycle()
     var useHours by rememberSaveable { mutableStateOf(false) }
 
@@ -174,9 +209,9 @@ private fun StatsContent(
             StatCard(str(R.string.activity), str(R.string.each_square_day_darker_more)) {
                 ActivityHeatmap(r.dayCounts, r.heatmapEnd)
                 Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    MiniTile(Icons.Filled.LocalFireDepartment, "${r.longestStreak}", str(R.string.longest_streak_days), Modifier.weight(1f))
-                    MiniTile(Icons.Filled.Timer, "${r.currentStreak}", str(R.string.current_streak), Modifier.weight(1f))
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    MiniTile(Icons.Filled.LocalFireDepartment, "${r.longestStreak}", str(R.string.longest_streak_days), Modifier.weight(1f).fillMaxHeight())
+                    MiniTile(Icons.Filled.Timer, "${r.currentStreak}", str(R.string.current_streak), Modifier.weight(1f).fillMaxHeight())
                 }
                 Spacer(Modifier.height(10.dp))
                 r.busiestDay?.let { (d, n) ->
@@ -311,15 +346,36 @@ private fun BigTile(icon: ImageVector, value: String, label: String, modifier: M
 }
 
 @Composable
-private fun MiniTile(icon: ImageVector, value: String, label: String, modifier: Modifier = Modifier) {
+private fun MiniTile(
+    icon: ImageVector,
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+    singleLineLabel: Boolean = false,
+) {
     Card(modifier = modifier, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-        Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.width(10.dp))
-            Column {
-                Text(value, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Column(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    value,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                label,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = if (singleLineLabel) 1 else 2,
+                softWrap = !singleLineLabel,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
@@ -404,9 +460,9 @@ private fun GenresCard(genres: List<CountEntry>, useHours: Boolean, onGenre: (Co
 private fun RatingsCard(r: StatsResult) {
     StatCard(str(R.string.ratings), if (r.ratedCount == 0) str(R.string.rate_movies_see_distribution) else pl(R.plurals.movies_rated, r.ratedCount)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MiniTile(Icons.Filled.Star, r.avgUserRating?.let { Fmt.decimal1(it) } ?: "—", str(R.string.average_2), Modifier.weight(1f))
-            MiniTile(Icons.Filled.Star, r.avgImdbRating?.let { Fmt.decimal1(it) } ?: "—", str(R.string.imdb_average), Modifier.weight(1f))
-            MiniTile(Icons.Filled.Star, r.avgMetascore?.let { Fmt.number(Math.round(it)) } ?: "—", "Metacritic", Modifier.weight(1f))
+            MiniTile(Icons.Filled.Star, r.avgUserRating?.let { Fmt.decimal1(it) } ?: "—", str(R.string.average_2), Modifier.weight(1f), singleLineLabel = true)
+            MiniTile(Icons.Filled.Star, r.avgImdbRating?.let { Fmt.decimal1(it) } ?: "—", str(R.string.imdb_average), Modifier.weight(1f), singleLineLabel = true)
+            MiniTile(Icons.Filled.Star, r.avgMetascore?.let { Fmt.number(Math.round(it)) } ?: "—", "Metacritic", Modifier.weight(1f), singleLineLabel = true)
         }
         Spacer(Modifier.height(6.dp))
         Text(

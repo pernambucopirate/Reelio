@@ -15,6 +15,10 @@ import io.github.pernambucopirate.reelio.data.remote.PersonSearchDto
 import io.github.pernambucopirate.reelio.data.remote.TmdbApi
 import io.github.pernambucopirate.reelio.di.RuntimeConfig
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
@@ -73,16 +77,30 @@ class MovieRepository(
     private val plainClient: OkHttpClient,
 ) {
     @Volatile private var genreCache: List<GenreDto>? = null
+    private val _genreNames = MutableStateFlow<Map<Int, String>>(emptyMap())
+    val genreNames: StateFlow<Map<Int, String>> = _genreNames.asStateFlow()
+    private val _collectionNames = MutableStateFlow<Map<Int, String>>(emptyMap())
+    val collectionNames: StateFlow<Map<Int, String>> = _collectionNames.asStateFlow()
 
     fun clearCaches() {
         genreCache = null
+        _genreNames.value = emptyMap()
+        _collectionNames.value = emptyMap()
     }
 
     suspend fun genres(): List<GenreDto> {
         genreCache?.let { return it }
-        val list = api.genres().genres.sortedBy { it.name }
-        genreCache = list
+        val lang = config.language
+        val list = api.genres(language = lang).genres.sortedBy { it.name }
+        if (config.language == lang) {
+            genreCache = list
+            _genreNames.value = list.associate { it.id to it.name }
+        }
         return list
+    }
+
+    suspend fun ensureGenresLoaded() {
+        if (genreCache == null) runCatching { genres() }
     }
 
     suspend fun trending(window: String, page: Int = 1): PagedResponse<MovieSummaryDto> = api.trending(window, page)
@@ -122,7 +140,31 @@ class MovieRepository(
         return p.copy(biography = en.biography)
     }
 
-    suspend fun collection(id: Int): CollectionDto = api.collection(id)
+    suspend fun collection(id: Int): CollectionDto {
+        val lang = config.language
+        val c = api.collection(id, language = lang)
+        if (config.language == lang && c.name.isNotBlank()) {
+            _collectionNames.update { it + (id to c.name) }
+        }
+        return c
+    }
+
+    suspend fun ensureCollectionNames(ids: Collection<Int>) {
+        val missing = ids.distinct().filter { it !in _collectionNames.value }
+        if (missing.isEmpty()) return
+        val lang = config.language
+        val fetched = buildMap {
+            for (id in missing) {
+                if (config.language != lang) return
+                runCatching { api.collection(id, language = lang) }.getOrNull()
+                    ?.takeIf { it.name.isNotBlank() }
+                    ?.let { put(id, it.name) }
+            }
+        }
+        if (fetched.isNotEmpty() && config.language == lang) {
+            _collectionNames.update { it + fetched }
+        }
+    }
 
     /** Retorna null se a chave funciona, ou a mensagem de erro. */
     suspend fun validateKey(key: String): String? = withContext(Dispatchers.IO) {

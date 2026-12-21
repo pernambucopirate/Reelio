@@ -152,6 +152,7 @@
     <string name="first_period">اس مدت کی پہلی</string>
     <string name="fmt_compact_million">%1$s ملین</string>
     <string name="fmt_compact_thousand">%1$s ہزار</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s گھنٹے</string>
     <string name="fmt_join2">%1$s اور %2$s</string>
     <string name="fmt_join3">%1$s، %2$s اور %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s گھنٹے</string>
     <string name="fmt_runtime_hm">%1$s گھنٹے %2$s منٹ</string>
     <string name="fmt_runtime_m">%1$s منٹ</string>
+    <string name="fmt_watch_ordinal">#%1$s</string>
     <string name="franchises_collections">فرنچائزز اور مجموعے</string>
     <string name="free_ads">مفت / اشتہارات کے ساتھ</string>
     <string name="free_at_omdbapi_com_apikey">omdbapi.com/apikey.aspx پر مفت (FREE پلان، روزانہ 1,000 درخواستیں؛ کلید ای میل پر آتی ہے اور لنک سے فعال کرنی ہوتی ہے)۔ اس کے بعد IMDb اور Metacritic بنیادی ریٹنگز بن جاتی ہیں۔ بند کرنے کے لیے خالی چھوڑ دیں۔</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">نہیں ملیں: %1$s</string>
     <string name="rep_ratings_count">ریٹنگز: %1$s</string>
     <string name="rep_ratings_downloaded">IMDb اور Metacritic ریٹنگز ڈاؤن لوڈ ہو گئیں: %1$s۔</string>
+    <string name="rep_ratings_failed">کنکشن کی ناکامیاں (دوبارہ کوشش کریں): %1$s۔</string>
+    <string name="rep_ratings_not_found">OMDb پر نہیں ملیں: %1$s۔</string>
     <string name="rep_ratings_stopped">%2$s میں سے %1$s پر رک گیا: %3$s۔ جاری رکھنے کے لیے کل دوبارہ کوشش کریں۔</string>
     <string name="rep_showly_in_file">Showly فائل میں دیکھی ہوئی: %1$s</string>
     <string name="rep_watches_count">دیکھنے کی تعداد: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">سب سے مختصر</string>
     <string name="show_watched">دیکھی ہوئی دکھائیں</string>
     <string name="showly_backup_has_no_movies">Showly بیک اپ میں کوئی فلم نہیں۔</string>
+    <string name="similar_movies">ملتی جلتی</string>
     <string name="sort">ترتیب</string>
     <string name="sort_by">ترتیب دیں</string>
     <string name="sound">آواز</string>

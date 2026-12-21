@@ -48,7 +48,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import io.github.pernambucopirate.reelio.data.LibraryMovie
 import io.github.pernambucopirate.reelio.data.LibraryRepository
+import io.github.pernambucopirate.reelio.data.MovieRepository
 import io.github.pernambucopirate.reelio.data.local.UserListEntity
+import io.github.pernambucopirate.reelio.data.settings.SettingsRepository
 import io.github.pernambucopirate.reelio.data.toCard
 import io.github.pernambucopirate.reelio.ui.LocalNavigator
 import io.github.pernambucopirate.reelio.ui.appViewModel
@@ -63,6 +65,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -79,11 +83,14 @@ data class ListDetailState(
     val list: UserListEntity? = null,
     val items: List<LibraryMovie> = emptyList(),
     val sort: ListSort = ListSort.ADDED,
+    val genreNames: Map<Int, String> = emptyMap(),
 )
 
 class ListDetailViewModel(
     private val listId: Long,
     private val library: LibraryRepository,
+    private val movies: MovieRepository,
+    settings: SettingsRepository,
     private val appScope: CoroutineScope,
 ) : ViewModel() {
     private val sort = MutableStateFlow(ListSort.ADDED)
@@ -93,7 +100,8 @@ class ListDetailViewModel(
         library.lists,
         library.library,
         sort,
-    ) { list, lists, all, s ->
+        movies.genreNames,
+    ) { list, lists, all, s, genreNames ->
         val ids = lists.firstOrNull { it.list.id == listId }?.movieIds.orEmpty()
         val byId = all.associateBy { it.movie.id }
         val movies = ids.mapNotNull { byId[it] }
@@ -104,8 +112,16 @@ class ListDetailViewModel(
             ListSort.RATING -> movies.sortedByDescending { it.movie.userRating ?: 0 }
             ListSort.TMDB -> movies.sortedByDescending { it.movie.voteAverage }
         }
-        ListDetailState(loaded = true, list = list, items = sorted, sort = s)
+        ListDetailState(loaded = true, list = list, items = sorted, sort = s, genreNames = genreNames)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ListDetailState())
+
+    init {
+        viewModelScope.launch {
+            settings.settings.map { it.language }.distinctUntilChanged().collect {
+                movies.ensureGenresLoaded()
+            }
+        }
+    }
 
     fun setSort(s: ListSort) {
         sort.value = s
@@ -127,7 +143,7 @@ class ListDetailViewModel(
 
 @Composable
 fun ListDetailScreen(listId: Long) {
-    val vm = appViewModel { ListDetailViewModel(listId, it.library, it.appScope) }
+    val vm = appViewModel { ListDetailViewModel(listId, it.library, it.movies, it.settings, it.appScope) }
     val state by vm.state.collectAsStateWithLifecycle()
     val nav = LocalNavigator.current
     var showEdit by remember { mutableStateOf(false) }
@@ -194,7 +210,7 @@ fun ListDetailScreen(listId: Long) {
                             movie = m.movie.toCard(),
                             status = m.status(),
                             onClick = { nav.movie(m.movie.id) },
-                            supporting = m.movie.genres.take(3).joinToString { it.name },
+                            supporting = m.movie.genres.take(3).joinToString { state.genreNames[it.id] ?: it.name },
                             trailing = {
                                 IconButton(onClick = { vm.remove(m.movie.id) }) {
                                     Icon(Icons.Filled.RemoveCircleOutline, contentDescription = str(R.string.remove_from_list))

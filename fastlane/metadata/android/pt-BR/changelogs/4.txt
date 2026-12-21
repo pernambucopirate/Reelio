@@ -1,0 +1,3 @@
+- Melhor consistência de idioma em gêneros, coleções, décadas, ordinais de exibição, contagem de votos do IMDb e na seção "Semelhantes".
+- Ajuste no card de notas ("Metacritic") em Estatísticas para evitar quebra no meio da palavra em telas estreitas ou com fonte ampliada.
+- Sincronização com o OMDb mais confiável: fallback para IMDb ID vazio, retentativa em erros HTTP/429 e relatório separando salvos, não encontrados e falhas de conexão.

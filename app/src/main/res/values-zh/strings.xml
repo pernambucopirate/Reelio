@@ -152,6 +152,7 @@
     <string name="first_period">本时段第一部</string>
     <string name="fmt_compact_million">%1$s百万</string>
     <string name="fmt_compact_thousand">%1$s千</string>
+    <string name="fmt_decade">%1$s年代</string>
     <string name="fmt_hours">%1$s 小时</string>
     <string name="fmt_join2">%1$s和%2$s</string>
     <string name="fmt_join3">%1$s、%2$s和%3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s小时</string>
     <string name="fmt_runtime_hm">%1$s小时%2$s分</string>
     <string name="fmt_runtime_m">%1$s分钟</string>
+    <string name="fmt_watch_ordinal">第%1$s次</string>
     <string name="franchises_collections">系列与合集</string>
     <string name="free_ads">免费 / 含广告</string>
     <string name="free_at_omdbapi_com_apikey">可在 omdbapi.com/apikey.aspx 免费获取（FREE 套餐，每天 1,000 次请求；密钥会通过电子邮件发送，需通过链接激活）。启用后，IMDb 和 Metacritic 将成为主要评分。留空即可停用。</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">未找到：%1$s</string>
     <string name="rep_ratings_count">评分：%1$s</string>
     <string name="rep_ratings_downloaded">已下载 IMDb 和 Metacritic 评分：%1$s。</string>
+    <string name="rep_ratings_failed">连接失败（请重试）：%1$s。</string>
+    <string name="rep_ratings_not_found">OMDb 未找到：%1$s。</string>
     <string name="rep_ratings_stopped">在 %1$s / %2$s 处停止：%3$s。请明天继续。</string>
     <string name="rep_showly_in_file">Showly 文件中的已看：%1$s</string>
     <string name="rep_watches_count">观看次数：%1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">最短</string>
     <string name="show_watched">显示已看</string>
     <string name="showly_backup_has_no_movies">该 Showly 备份中没有电影。</string>
+    <string name="similar_movies">相似电影</string>
     <string name="sort">排序</string>
     <string name="sort_by">排序方式</string>
     <string name="sound">声音</string>

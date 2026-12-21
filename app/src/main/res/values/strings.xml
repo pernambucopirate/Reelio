@@ -153,6 +153,7 @@
     <string name="first_period">First in this period</string>
     <string name="fmt_compact_million">%1$sM</string>
     <string name="fmt_compact_thousand">%1$sK</string>
+    <string name="fmt_decade">%1$ss</string>
     <string name="fmt_hours">%1$s h</string>
     <string name="fmt_join2">%1$s and %2$s</string>
     <string name="fmt_join3">%1$s, %2$s and %3$s</string>
@@ -164,6 +165,7 @@
     <string name="fmt_runtime_h">%1$sh</string>
     <string name="fmt_runtime_hm">%1$sh %2$sm</string>
     <string name="fmt_runtime_m">%1$sm</string>
+    <string name="fmt_watch_ordinal">#%1$s</string>
     <string name="franchises_collections">Franchises and collections</string>
     <string name="free_ads">Free / with ads</string>
     <string name="free_at_omdbapi_com_apikey">Free at omdbapi.com/apikey.aspx (FREE plan, 1,000 requests per day; the key arrives by email and must be activated through the link). With it, IMDb and Metacritic become the main ratings. Leave empty to disable.</string>
@@ -416,6 +418,8 @@
     <string name="rep_not_found">Not found: %1$s</string>
     <string name="rep_ratings_count">Ratings: %1$s</string>
     <string name="rep_ratings_downloaded">IMDb and Metacritic ratings downloaded: %1$s.</string>
+    <string name="rep_ratings_failed">Connection failures (try again): %1$s.</string>
+    <string name="rep_ratings_not_found">Not found on OMDb: %1$s.</string>
     <string name="rep_ratings_stopped">Stopped at %1$s of %2$s: %3$s. Try again tomorrow to continue.</string>
     <string name="rep_showly_in_file">Watched in the Showly file: %1$s</string>
     <string name="rep_watches_count">Watches: %1$s</string>
@@ -459,6 +463,7 @@
     <string name="shortest_2">Shortest</string>
     <string name="show_watched">Show watched</string>
     <string name="showly_backup_has_no_movies">The Showly backup has no movies.</string>
+    <string name="similar_movies">Similar</string>
     <string name="sort">Sort</string>
     <string name="sort_by">Sort by</string>
     <string name="sound">Sound</string>

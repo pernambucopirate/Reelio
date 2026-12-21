@@ -152,6 +152,7 @@
     <string name="first_period">أول فيلم في الفترة</string>
     <string name="fmt_compact_million">%1$s مليون</string>
     <string name="fmt_compact_thousand">%1$s ألف</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s س</string>
     <string name="fmt_join2">%1$s و%2$s</string>
     <string name="fmt_join3">%1$s و%2$s و%3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s س</string>
     <string name="fmt_runtime_hm">%1$s س %2$s د</string>
     <string name="fmt_runtime_m">%1$s د</string>
+    <string name="fmt_watch_ordinal">#%1$s</string>
     <string name="franchises_collections">السلاسل والمجموعات</string>
     <string name="free_ads">مجاني / مع إعلانات</string>
     <string name="free_at_omdbapi_com_apikey">مجاني على omdbapi.com/apikey.aspx (خطة FREE، 1000 طلب يوميًا؛ يصل المفتاح بالبريد الإلكتروني ويجب تفعيله من الرابط). بعدها تصبح IMDb وMetacritic التقييمات الرئيسية. اتركه فارغًا للتعطيل.</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">لم يُعثر عليها: %1$s</string>
     <string name="rep_ratings_count">التقييمات: %1$s</string>
     <string name="rep_ratings_downloaded">تم تنزيل تقييمات IMDb وMetacritic: %1$s.</string>
+    <string name="rep_ratings_failed">إخفاقات الاتصال (أعد المحاولة): %1$s.</string>
+    <string name="rep_ratings_not_found">غير موجودة في OMDb: %1$s.</string>
     <string name="rep_ratings_stopped">توقف عند %1$s من %2$s: %3$s. حاول غدًا للمتابعة.</string>
     <string name="rep_showly_in_file">المُشاهد في ملف Showly: %1$s</string>
     <string name="rep_watches_count">المشاهدات: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">الأقصر</string>
     <string name="show_watched">إظهار المُشاهد</string>
     <string name="showly_backup_has_no_movies">لا تحتوي نسخة Showly على أفلام.</string>
+    <string name="similar_movies">مشابهة</string>
     <string name="sort">ترتيب</string>
     <string name="sort_by">الترتيب حسب</string>
     <string name="sound">الصوت</string>

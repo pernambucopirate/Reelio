@@ -109,6 +109,8 @@ object StatsCalculator {
         allWatches: List<WatchEntity>,
         period: StatsPeriod,
         externalRatings: Map<Int, ExternalRatingEntity> = emptyMap(),
+        genreNames: Map<Int, String> = emptyMap(),
+        collectionNames: Map<Int, String> = emptyMap(),
         today: LocalDate = LocalDate.now(),
     ): StatsResult {
         val byId = movies.associateBy { it.id }
@@ -171,13 +173,13 @@ object StatsCalculator {
         val byDecade = unique.mapNotNull { m -> Fmt.year(m.releaseDate)?.toIntOrNull()?.let { (it / 10) * 10 to m } }
             .groupBy({ it.first }, { it.second })
             .toSortedMap()
-            .map { (decade, list) -> CountEntry("${decade}s", list.size, list.sumOf { it.runtime.toLong() }) }
+            .map { (decade, list) -> CountEntry(str(R.string.fmt_decade, decade.toString()), list.size, list.sumOf { it.runtime.toLong() }) }
 
         // --- Gêneros e notas ---
         val genres = unique.flatMap { m -> m.genres.distinctBy { it.id }.map { it to m } }
             .groupBy({ it.first.id }, { it })
             .map { (id, pairs) ->
-                CountEntry(pairs.first().first.name, pairs.size, pairs.sumOf { it.second.runtime.toLong() }, id = id)
+                CountEntry(genreNames[id] ?: pairs.first().first.name, pairs.size, pairs.sumOf { it.second.runtime.toLong() }, id = id)
             }
             .sortedWith(compareByDescending<CountEntry> { it.count }.thenBy { it.label })
 
@@ -218,7 +220,9 @@ object StatsCalculator {
 
         val collections = unique.filter { it.collectionId != null }
             .groupBy { it.collectionId!! }
-            .map { (id, list) -> CountEntry(list.first().collectionName.orEmpty(), list.size, list.sumOf { it.runtime.toLong() }, id = id) }
+            .map { (id, list) ->
+                CountEntry(collectionNames[id] ?: list.first().collectionName.orEmpty(), list.size, list.sumOf { it.runtime.toLong() }, id = id)
+            }
             .filter { it.count >= 2 }
             .sortedByDescending { it.count }
             .take(10)

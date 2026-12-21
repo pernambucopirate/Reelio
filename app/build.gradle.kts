@@ -34,8 +34,8 @@ android {
         // Android 5.0+. APIs mais novas são usadas só quando o aparelho tem (ver Build.VERSION.SDK_INT).
         minSdk = 21
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "2.1.0"
         buildConfigField("String", "TMDB_API_KEY", "\"$tmdbKeyFromProps\"")
     }
 

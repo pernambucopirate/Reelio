@@ -1,0 +1,3 @@
+- Improved language consistency across genres, collections, decades, watch ordinals, IMDb vote counts, and the "Similar" section.
+- Fixed the Ratings ("Metacritic") card in Stats so labels no longer break mid-word on narrow screens or larger font scales.
+- More reliable OMDb sync with blank IMDb ID fallback, HTTP/429 retry handling, and a clearer summary separating saved, not found, and connection failures.

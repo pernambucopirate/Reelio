@@ -230,7 +230,7 @@ private fun DetailContent(ui: MovieDetailsUi, state: DetailUiState, vm: MovieDet
             item(key = "recs") { MovieCarousel(str(R.string.recommendations), ui.recommendations, state.status, onMovie = { nav.movie(it) }) }
         }
         if (ui.similar.isNotEmpty()) {
-            item(key = "similar") { MovieCarousel("Semelhantes", ui.similar, state.status, onMovie = { nav.movie(it) }) }
+            item(key = "similar") { MovieCarousel(str(R.string.similar_movies), ui.similar, state.status, onMovie = { nav.movie(it) }) }
         }
         item(key = "attribution") {
             Text(
@@ -527,7 +527,7 @@ private fun ImdbBadge(rating: Double, votes: Int?) {
                     Text("/10", color = Color.Black.copy(alpha = 0.7f), style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(start = 2.dp, bottom = 3.dp))
                 }
                 if (votes != null) {
-                    Text("${Fmt.compact(votes.toLong())} votos", color = Color.Black.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall)
+                    Text(str(R.string.votes, Fmt.compact(votes.toLong())), color = Color.Black.copy(alpha = 0.75f), style = MaterialTheme.typography.labelSmall)
                 }
             }
         }
@@ -922,7 +922,7 @@ private fun PersonalSection(
                     Icon(Icons.Filled.Event, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(10.dp))
                     Text(
-                        "${watches.size - index}ª · " + dateText,
+                        "${str(R.string.fmt_watch_ordinal, Fmt.number(watches.size - index))} · $dateText",
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f),
                     )

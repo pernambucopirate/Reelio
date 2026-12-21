@@ -164,7 +164,7 @@ internal fun WatchSheet(
                     val d = Fmt.toLocalDate(w.watchedAt)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            "${watches.size - index}ª · " + if (w.dateUnknown) str(R.string.unknown_date) else "${Fmt.weekdayShort(d)}, ${Fmt.date(d)}",
+                            "${str(R.string.fmt_watch_ordinal, Fmt.number(watches.size - index))} · " + if (w.dateUnknown) str(R.string.unknown_date) else "${Fmt.weekdayShort(d)}, ${Fmt.date(d)}",
                             modifier = Modifier.weight(1f),
                         )
                         IconButton(onClick = { onRemove(w.id) }) {

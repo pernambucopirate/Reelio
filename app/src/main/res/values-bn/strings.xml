@@ -152,6 +152,7 @@
     <string name="first_period">এই সময়ের প্রথম</string>
     <string name="fmt_compact_million">%1$s মিলিয়ন</string>
     <string name="fmt_compact_thousand">%1$s হাজার</string>
+    <string name="fmt_decade">%1$s</string>
     <string name="fmt_hours">%1$s ঘ.</string>
     <string name="fmt_join2">%1$s ও %2$s</string>
     <string name="fmt_join3">%1$s, %2$s ও %3$s</string>
@@ -163,6 +164,7 @@
     <string name="fmt_runtime_h">%1$s ঘ.</string>
     <string name="fmt_runtime_hm">%1$s ঘ. %2$s মি.</string>
     <string name="fmt_runtime_m">%1$s মি.</string>
+    <string name="fmt_watch_ordinal">#%1$s</string>
     <string name="franchises_collections">ফ্র্যাঞ্চাইজি ও সংগ্রহ</string>
     <string name="free_ads">বিনামূল্যে / বিজ্ঞাপনসহ</string>
     <string name="free_at_omdbapi_com_apikey">omdbapi.com/apikey.aspx-এ বিনামূল্যে (FREE প্ল্যান, দিনে ১,০০০ অনুরোধ; কী ইমেলে আসে এবং লিংক থেকে চালু করতে হয়)। এটি দিলে IMDb ও Metacritic প্রধান রেটিং হয়ে যায়। বন্ধ করতে খালি রাখুন।</string>
@@ -415,6 +417,8 @@
     <string name="rep_not_found">পাওয়া যায়নি: %1$s</string>
     <string name="rep_ratings_count">রেটিং: %1$s</string>
     <string name="rep_ratings_downloaded">IMDb ও Metacritic রেটিং ডাউনলোড হয়েছে: %1$s।</string>
+    <string name="rep_ratings_failed">সংযোগ ব্যর্থ (আবার চেষ্টা করুন): %1$s।</string>
+    <string name="rep_ratings_not_found">OMDb-এ পাওয়া যায়নি: %1$s।</string>
     <string name="rep_ratings_stopped">%2$s-এর মধ্যে %1$s-এ থেমেছে: %3$s। চালিয়ে যেতে কাল আবার চেষ্টা করুন।</string>
     <string name="rep_showly_in_file">Showly ফাইলে দেখা: %1$s</string>
     <string name="rep_watches_count">দেখা: %1$s</string>
@@ -458,6 +462,7 @@
     <string name="shortest_2">সবচেয়ে ছোট</string>
     <string name="show_watched">দেখা সিনেমা দেখান</string>
     <string name="showly_backup_has_no_movies">Showly ব্যাকআপে কোনো সিনেমা নেই।</string>
+    <string name="similar_movies">অনুরূপ</string>
     <string name="sort">সাজান</string>
     <string name="sort_by">যেভাবে সাজাবেন</string>
     <string name="sound">শব্দ</string>
