@@ -858,7 +858,7 @@ private fun InfoSection(ui: MovieDetailsUi, region: String) {
         if (ui.budget > 0) add(str(R.string.budget) to Fmt.money(ui.budget))
         if (ui.revenue > 0) add(str(R.string.box_office) to Fmt.money(ui.revenue))
         if (ui.budget > 0 && ui.revenue > 0) {
-            add(str(R.string.return) to str(R.string.budget_2, Fmt.decimal1(ui.revenue.toDouble() / ui.budget)))
+            add(str(R.string.movie_return) to str(R.string.budget_2, Fmt.decimal1(ui.revenue.toDouble() / ui.budget)))
         }
         if (ui.companies.isNotEmpty()) add(str(R.string.production_companies) to ui.companies.take(6).joinToString(", ") { it.name })
     }
