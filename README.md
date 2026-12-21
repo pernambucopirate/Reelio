@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🎬 Reelio
+<img src="docs/icon.svg" width="128" alt="Logo do Reelio"><br>
+
+# Reelio
 
 **A free, private and open-source movie tracker for Android with detailed statistics.**
 
