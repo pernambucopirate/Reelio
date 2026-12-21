@@ -1,0 +1,1 @@
+Primeira versão pública do Reelio: 10 idiomas, Android 5.0+, layout para tablets e horizontal, produtores mais vistos e seção de doação.

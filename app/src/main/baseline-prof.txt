@@ -1,0 +1,4 @@
+# Perfil de inicialização: o ART pré-compila o código do app (rolagem e abertura mais rápidas em builds release).
+# As bibliotecas do Compose já trazem os próprios perfis.
+HSPLio/github/pernambucopirate/reelio/**->**(**)**
+Lio/github/pernambucopirate/reelio/**;

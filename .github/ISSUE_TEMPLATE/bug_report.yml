@@ -1,0 +1,31 @@
+name: Bug report / Relatar um problema
+description: Something isn't working / Algo não está funcionando
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / O que aconteceu?
+      description: Steps to reproduce, what you expected and what you got. Screenshots help.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Reelio version / Versão do Reelio
+      description: Settings › About
+      placeholder: "2.0.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version / Aparelho e versão do Android
+      placeholder: "Moto G86, Android 16"
+    validations:
+      required: true
+  - type: input
+    id: language
+    attributes:
+      label: App language / Idioma do app
+      placeholder: "English"

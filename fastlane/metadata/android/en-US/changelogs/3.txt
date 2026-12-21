@@ -1,0 +1,1 @@
+First public release of Reelio: 10 languages, Android 5.0+, tablet and landscape layouts, most watched producers, donation section.

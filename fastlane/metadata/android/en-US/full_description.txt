@@ -1,0 +1,12 @@
+<p>Reelio is a free, open-source movie tracker with detailed statistics. Log what you watch, keep a watchlist and custom lists, rate movies and see where your time goes.</p>
+<ul>
+<li>Discover trending, now playing, coming soon, popular and top rated movies, with filters</li>
+<li>Movie pages with cast, crew, trailers, where to watch, collections and TMDB, IMDb, Rotten Tomatoes and Metacritic ratings</li>
+<li>Multiple watches per movie, ratings, notes, favorites, watchlist and lists</li>
+<li>Diary, release notifications and "pick for me"</li>
+<li>Statistics: hours, streaks, heatmap, genres, decades, most watched actors, directors, writers and producers, records and more</li>
+<li>Backup to JSON or to your own Nextcloud; import from Showly and Letterboxd</li>
+<li>Available in 10 languages; Android 5.0+, phones, tablets and foldables</li>
+</ul>
+<p>Requires a free TMDB API key. No account, no ads, no tracking: your data stays on your device.</p>
+<p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>

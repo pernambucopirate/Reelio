@@ -1,0 +1,12 @@
+<p>O Reelio é um rastreador de filmes livre e de código aberto, com estatísticas detalhadas. Registre o que assiste, mantenha a lista Para assistir e listas personalizadas, dê notas e veja para onde vai o seu tempo.</p>
+<ul>
+<li>Descubra filmes em alta, em cartaz, em breve, populares e mais bem avaliados, com filtros</li>
+<li>Páginas de filmes com elenco, equipe, trailers, onde assistir, coleções e notas do TMDB, IMDb, Rotten Tomatoes e Metacritic</li>
+<li>Várias exibições por filme, notas, anotações, favoritos, Para assistir e listas</li>
+<li>Diário, avisos de estreia e "Sortear"</li>
+<li>Estatísticas: horas, sequências, mapa de calor, gêneros, décadas, atores, diretores, roteiristas e produtores mais vistos, recordes e mais</li>
+<li>Backup em JSON ou no seu próprio Nextcloud; importação do Showly e do Letterboxd</li>
+<li>Disponível em 10 idiomas; Android 5.0+, celulares, tablets e dobráveis</li>
+</ul>
+<p>Precisa de uma chave gratuita do TMDB. Sem conta, sem anúncios, sem rastreamento: seus dados ficam no aparelho.</p>
+<p>Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.</p>

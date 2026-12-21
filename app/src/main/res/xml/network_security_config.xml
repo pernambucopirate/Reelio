@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permite HTTP sem TLS (ex.: Nextcloud na rede local, http://192.168.x.x).
+     TMDB, OMDb e imagens continuam usando HTTPS. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Aceita também certificados instalados pelo usuário (Nextcloud com certificado próprio). -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

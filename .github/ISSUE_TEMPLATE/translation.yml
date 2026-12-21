@@ -1,0 +1,17 @@
+name: Translation fix / Correção de tradução
+description: A text is wrong or sounds unnatural / Um texto está errado ou pouco natural
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language / Idioma
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Current text and suggested text / Texto atual e sugestão
+      description: Where it appears in the app, what it says now and what it should say.
+    validations:
+      required: true
